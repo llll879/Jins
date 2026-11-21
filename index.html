@@ -2915,6 +2915,7 @@ views.more = async el => {
     <div class="grp">Настройки</div>
     <div class="stagger">
       <div class="li glass" id="tourBtn"><span class="ic">${nic('info')}</span><span class="t"><b>Как пользоваться</b><small>Короткое обучение по приложению</small></span><span class="arr">›</span></div>
+      <div class="li glass" id="forumBtn"><span class="ic">${nic('sparkle')}</span><span class="t"><b>Форум</b><small>Общение, вопросы и новости</small></span><span class="arr">›</span></div>
       <div class="li glass" id="themeToggle"><span class="ic">${nic('theme')}</span><span class="t"><b>Оформление</b><small>Сейчас: ${(PALS[document.documentElement.dataset.palette]||PALS.violet).n}</small></span><span class="arr">⇄</span></div>
       ${isStaff() ? `<div class="li glass" data-go="admin_escrow"><span class="ic">${nic('security')}</span><span class="t"><b>Управление гарантом</b><small>Сделки, резерв и диспуты</small></span><span class="arr">›</span></div><div class="li glass" data-go="admin"><span class="ic">${nic('admin')}</span><span class="t"><b>Админ-панель</b><small>${isMain() ? 'Полный доступ, статистика, жалобы' : 'Модерация заявок'}</small></span><span class="arr">›</span></div>` : ''}
     </div>
@@ -2924,6 +2925,7 @@ views.more = async el => {
     if(me.user.has_avatar||!me.user.photo_url)avBlob(String(me.user.id)).then(u=>{if(u)put(u);else if(me.user.photo_url)put(me.user.photo_url)});else put(me.user.photo_url);} }
   if (ownProfile && ownProfile.has_banner) fetch('/api/profile/banner?id='+me.user.id+'&_='+Date.now(),{cache:'no-store',headers:{'X-Init-Data':(tg&&tg.initData)||''}}).then(r=>r.ok?r.blob():null).then(b=>{const h=$('#settingsProfileHero',el);if(b&&h)applyProfileBanner(h,b)}).catch(()=>{});
   $('#tourBtn', el).onclick = () => showTour();
+  $('#forumBtn', el).onclick = () => openLink('https://jinsland.onrender.com');
   $$('.acc-row[data-acc]', el).forEach(r => r.onclick = () => {
     const id = +r.dataset.acc; if (id === actingId()) return;
     setActing(id); buzz('light');
